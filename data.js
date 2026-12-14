@@ -368,7 +368,8 @@ const projects = [
     size: "small",
     description:
       "A k-Nearest Neighbors classifier written in C++ that detects breast cancer cells with 93% accuracy, using 11 attributes from over 550 cell samples.",
-    tags: ["C++", "Machine learning", "Academic"]
+    tags: ["C++", "Machine learning", "Academic"],
+    repo: "https://github.com/Nilud7/Detecting-Breast-Cancer-using-Machine-Learning"
   },
   {
     title: "MIPS simulator",
@@ -377,7 +378,8 @@ const projects = [
     size: "small",
     description:
       "A MIPS assembly simulator in C++ that implements the instruction set and basic I/O, matching key QtSpim features.",
-    tags: ["C++", "MIPS assembly", "Academic"]
+    tags: ["C++", "MIPS assembly", "Academic"],
+    repo: "https://github.com/Nilud7/MIPS-Simulator-using-Cpp"
   }
 ];
 
