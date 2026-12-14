@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niladri Deb · Applied AI Engineer</title>
+  <meta name="description" content="Niladri Deb is an applied AI and software engineer in Mumbai building LLM tools grounded in real data: text-to-SQL, LLM evaluation, Python and SQL with tests on every change.">
+  <link rel="canonical" href="https://niladrideb.github.io/">
+  <meta name="theme-color" content="#0E1726">
+
+  <!-- Open Graph (link previews on LinkedIn, WhatsApp, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Niladri Deb · Applied AI Engineer">
+  <meta property="og:description" content="Applied AI engineer building LLM tools grounded in real data. Live text-to-SQL cricket stats assistant: 37/37 execution accuracy, 476 tests.">
+  <meta property="og:url" content="https://niladrideb.github.io/">
+  <meta property="og:image" content="https://niladrideb.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Mobile-only sticky section bar (the left column holds nav on desktop) -->
+  <nav class="mbar" aria-label="Sections (mobile)">
+    <a href="#about" data-nav>About</a>
+    <a href="#career" data-nav>Career</a>
+    <a href="#projects" data-nav>Projects</a>
+    <a href="#contact" data-nav>Contact</a>
+  </nav>
+
+  <div class="layout">
+    <!-- LEFT: identity column, sticky on desktop -->
+    <header class="side">
+      <div>
+        <img class="avatar" src="assets/headshot.webp" width="480" height="480" alt="Portrait of Niladri Deb">
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span id="status"></span></p>
+        <h1 class="name" id="name"></h1>
+        <p class="role" id="role"></p>
+        <p class="pos" id="pos"></p>
+
+        <nav class="side-nav" aria-label="Sections">
+          <ul>
+            <li><a href="#about" data-nav><span class="ln" aria-hidden="true"></span>About</a></li>
+            <li><a href="#career" data-nav><span class="ln" aria-hidden="true"></span>Career</a></li>
+            <li><a href="#projects" data-nav><span class="ln" aria-hidden="true"></span>Projects</a></li>
+            <li><a href="#contact" data-nav><span class="ln" aria-hidden="true"></span>Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="side-foot">
+        <a class="btn" href="#contact">Get in touch</a>
+        <button type="button" class="btn ghost" data-resume>Résumé</button>
+        <span class="socials" id="socials"></span>
+      </div>
+    </header>
+
+    <!-- RIGHT: scrolling content -->
+    <main id="content" class="main">
+
+      <!-- ABOUT -->
+      <section id="about" class="sec" aria-labelledby="about-h">
+        <h2 class="sec-h" id="about-h">About</h2>
+        <div class="bio reveal" id="bio"></div>
+
+        <!-- Scoreboard: the four headline numbers -->
+        <ul class="score reveal" id="stats" aria-label="Key numbers"></ul>
+
+        <!-- Ask-my-resume console: preset questions answered from data.js (see script.js) -->
+        <aside class="console reveal" aria-labelledby="console-title">
+          <div class="console-bar">
+            <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="console-title">ask-my-resume · data.js</span>
+          </div>
+          <div class="console-chips" id="console-chips" role="group" aria-label="Pick a question"></div>
+          <div class="console-screen" id="console-screen">
+            <p class="c-q"><span class="c-prompt" aria-hidden="true">›</span> <span id="c-q"></span><span class="c-caret" id="c-caret" aria-hidden="true"></span></p>
+            <pre class="c-sql" id="c-sql"></pre>
+            <div class="c-result" id="c-result"></div>
+            <p class="c-check" id="c-check"></p>
+          </div>
+          <p class="sr-only" id="c-live" aria-live="polite"></p>
+          <p class="console-note">Preset queries, answered live from this site's own data file. A Claude-powered version arrives with the MCP server.</p>
+        </aside>
+
+        <div class="edu reveal" id="education"></div>
+        <div class="coursework reveal" id="coursework"></div>
+        <div class="edu school reveal" id="school"></div>
+      </section>
+
+      <!-- CAREER: told as chapters, with a line that draws as you scroll -->
+      <section id="career" class="sec" aria-labelledby="career-h">
+        <h2 class="sec-h" id="career-h">Career</h2>
+        <div class="tl-wrap" id="tl-wrap">
+          <span class="tl-fill" id="tl-fill" aria-hidden="true"></span>
+          <ol class="chapters" id="timeline"></ol>
+        </div>
+        <blockquote class="pull reveal" id="quote"></blockquote>
+
+        <h3 class="mini-h news-h reveal">In the news</h3>
+        <ul class="news reveal" id="news"></ul>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="sec" aria-labelledby="projects-h">
+        <h2 class="sec-h" id="projects-h">Projects</h2>
+        <ul class="plist" id="projects-list"></ul>
+      </section>
+
+      <!-- SKILLS + EXTRAS (part of the About story, placed after the work) -->
+      <section class="sec" aria-labelledby="skills-h">
+        <h2 class="sec-h" id="skills-h">Skills</h2>
+        <div class="skills" id="skills"></div>
+        <div class="extras">
+          <div class="reveal">
+            <h3 class="mini-h">Leadership</h3>
+            <ul class="mini-list" id="leadership"></ul>
+          </div>
+          <div class="reveal">
+            <h3 class="mini-h">Certifications</h3>
+            <ul class="mini-list" id="certs"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="sec contact" aria-labelledby="contact-h">
+        <h2 class="sec-h" id="contact-h">Contact</h2>
+        <p class="contact-big reveal" id="contact-big"></p>
+        <p class="contact-lede reveal" id="closing"></p>
+        <a class="contact-mail reveal" id="mail"></a>
+        <ul class="contact-links reveal" id="contact-list"></ul>
+      </section>
+
+      <footer class="footer">
+        <p>© <span id="year"></span> Niladri Deb · Built by hand with HTML, CSS and JS.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Paper reader: shows a paper's pages as images, filled in by script.js -->
+  <dialog class="reader" id="reader" aria-labelledby="reader-title">
+    <div class="reader-bar">
+      <div>
+        <p class="reader-kicker" id="reader-kicker"></p>
+        <h2 class="reader-title" id="reader-title"></h2>
+      </div>
+      <div class="reader-actions">
+        <a class="btn sm ghost" id="reader-pdf" href="#" target="_blank" rel="noopener" hidden>Open PDF</a>
+        <button type="button" class="reader-close" id="reader-close" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="reader-body">
+      <p class="reader-abstract" id="reader-abstract"></p>
+      <div class="reader-pages" id="reader-pages"></div>
+    </div>
+  </dialog>
+
+  <!-- data.js must load before script.js -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
