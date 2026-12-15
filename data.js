@@ -99,8 +99,8 @@ const experience = [
     place: "Navi Mumbai",
     dates: "Feb 2026 – Jul 2026",
     points: [
-      "Integrated Qwen LLMs into Jio Treasury Brain DocChecker to summarize differences and exceptions against a Gold Standard agreement, with .csv reports and redlines, backed by a Python/SQL database covering 27 states/circles.",
-      "Built a Hindi-to-Marathi/Gujarati/Telugu AI dubbing pipeline with an intern team, debugging pipeline failures and deploying on GCP and Azure VMs."
+      "Designed prompts for and integrated Qwen LLMs into Jio Treasury Brain DocChecker to summarize differences and exceptions against a Gold Standard agreement, with .csv reports and redlines, backed by a Python/SQL database covering 27 states/circles.",
+      "Built a Flask/SQLite Contract Management Portal with three-tier role-based access, and automated quality checks on ~50,000–60,000 Hindi/English dataset sentences with rule-based Python tools."
     ]
   },
   {
