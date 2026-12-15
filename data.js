@@ -207,7 +207,7 @@ const skills = [
 
 /* Campus leadership. `dates` is the overall span; per-role dates sit in `roles` where they differ. */
 const leadership = [
-  { org: "Phi Delta Theta", dates: "Mar 2022 – May 2025", roles: "Risk Manager (Mar 2022 – May 2023), Treasurer (Aug 2023 – Dec 2024), Philanthropy Chair (Aug 2023 – May 2024; raised $610 for the Live Like Lou Foundation), Communications Officer (Apr 2024 – May 2025)" },
+  { org: "Phi Delta Theta", dates: "Mar 2022 – May 2025", roles: "Risk Manager (Mar 2022 – May 2023), Treasurer (Aug 2023 – Dec 2024), Philanthropy Chair (Aug 2023 – May 2024; led fundraisers for the Live Like Lou Foundation), Communications Officer (Apr 2024 – May 2025)" },
   { org: "Interfraternity Council", dates: "Jan 2024 – Dec 2024", roles: "VP Communications (elected Dec 2023)" },
   { org: "Society of Physics Students", dates: "Apr 2022 – Apr 2024", roles: "President, Treasurer" },
   { org: "Math, CS and DA Student Board", dates: "Sep 2022 – May 2025", roles: "Member, then Chair" },
@@ -239,7 +239,7 @@ const certifications = [
     ]
   },
   {
-    name: "IBM Data Science Professional Certificate", issuer: "Coursera", date: "Mar 2021",
+    name: "IBM Data Science Professional Certificate", issuer: "Coursera", date: "Apr 2021",
     url: "https://coursera.org/verify/professional-cert/FJV9FCLSHBYA",
     repo: "https://github.com/Nilud7/Coursera_Capstone",
     courses: [
@@ -284,7 +284,7 @@ const projects = [
     description:
       "Ask IPL questions in plain English. Gemini writes SQL over 1,243 matches and 295K deliveries of Cricsheet data, and the app shows the SQL alongside the results. 37/37 execution accuracy on a development set.",
     points: [
-      "Keeps the model from inventing numbers: an AST allowlist guard and a read-only, sandboxed DuckDB gate every query, and a grounding check ties each figure to the result. 476 tests, GitHub Actions CI.",
+      "Keeps the model from inventing numbers: an AST allowlist guard and a read-only, sandboxed DuckDB gate every query, and a grounding check ties each figure to the result. 479 tests, GitHub Actions CI.",
       "An English/Hindi clip copy drafter writes length-limited headlines, descriptions and captions, with JSON validation, repair rounds and editor approval. Career stats come only from fixed SQL. 20/20 drafts passed checks.",
       "v1 deployed on Render in Docker. v1.1 in progress."
     ],
