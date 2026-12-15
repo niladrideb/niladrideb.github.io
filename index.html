@@ -73,13 +73,18 @@
         <!-- Scoreboard: the four headline numbers -->
         <ul class="score reveal" id="stats" aria-label="Key numbers"></ul>
 
-        <!-- Ask-my-resume console: preset questions answered from data.js (see script.js) -->
+        <!-- Ask console: preset questions answered from data.js, plus free-text questions answered by the ask-niladri service (see script.js) -->
         <aside class="console reveal" aria-labelledby="console-title">
           <div class="console-bar">
             <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="console-title">ask-my-resume · data.js</span>
+            <span id="console-title">ask-about-niladri</span>
           </div>
           <div class="console-chips" id="console-chips" role="group" aria-label="Pick a question"></div>
+          <form class="console-ask" id="console-ask" hidden>
+            <label class="sr-only" for="ask-input">Ask anything about Niladri</label>
+            <input id="ask-input" type="text" maxlength="300" placeholder="Or ask anything about Niladri…" autocomplete="off" enterkeyhint="send">
+            <button type="submit" class="btn sm" id="ask-send">Ask</button>
+          </form>
           <div class="console-screen" id="console-screen">
             <p class="c-q"><span class="c-prompt" aria-hidden="true">›</span> <span id="c-q"></span><span class="c-caret" id="c-caret" aria-hidden="true"></span></p>
             <pre class="c-sql" id="c-sql"></pre>
@@ -87,7 +92,7 @@
             <p class="c-check" id="c-check"></p>
           </div>
           <p class="sr-only" id="c-live" aria-live="polite"></p>
-          <p class="console-note">Preset queries, answered live from this site's own data file. A Claude-powered version arrives with the MCP server.</p>
+          <p class="console-note" id="console-note">Presets are answered from this site's own data file. Typed questions are answered by Gemini using only facts I've approved; it can still slip, so check the résumé for anything important. Up to 7 questions an hour.</p>
         </aside>
 
         <div class="edu reveal" id="education"></div>

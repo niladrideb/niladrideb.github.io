@@ -112,7 +112,7 @@ const experience = [
     dates: "Aug 2022 – May 2025",
     points: [
       "Helped at least 20 students a week with homework and exam prep in Physics, Computer Science and Math, from introductory to advanced courses.",
-      "Graded labs and quizzes for the Physics and Astronomy Department."
+      "Graded labs and quizzes for the Physics and Astronomy Department (Aug 2022 – May 2024)."
     ]
   },
   {
@@ -123,7 +123,7 @@ const experience = [
     place: "Columbus, Ohio",
     dates: "May 2022 – Jul 2023",
     points: [
-      "Rewrote RBPBind in C++ and Python so it predicts RNA-protein binding for all proteins, not just four, and generated new PUM2 footprint data.",
+      "Extended RBPBind's C++ code so it predicts RNA-protein binding for any protein with experimental data, not just four, and tested it in Python against published PUM2 measurements.",
       "Through the Ohio 5–OSU Summer Undergraduate Research Experience (SURE), studied contact resistance between bismuth and tungsten diselenide, a candidate next-generation semiconductor.",
       "Fabricated and characterized two novel MOSFETs for the OSU-Intel initiative using MBE, RHEED, PL/Raman spectroscopy and AFM, and presented findings at OSU and the OWU Summer Science Research Symposium."
     ]
@@ -210,11 +210,13 @@ const leadership = [
   { org: "Phi Delta Theta", dates: "Mar 2022 – May 2025", roles: "Risk Manager (Mar 2022 – May 2023), Treasurer (Aug 2023 – Dec 2024), Philanthropy Chair (Aug 2023 – May 2024; raised $610 for the Live Like Lou Foundation), Communications Officer (Apr 2024 – May 2025)" },
   { org: "Interfraternity Council", dates: "Jan 2024 – Dec 2024", roles: "VP Communications (elected Dec 2023)" },
   { org: "Society of Physics Students", dates: "Apr 2022 – Apr 2024", roles: "President, Treasurer" },
-  { org: "Math, CS and DA Student Board", dates: "Oct 2023 – May 2025", roles: "Member, then Chair" },
+  { org: "Math, CS and DA Student Board", dates: "Sep 2022 – May 2025", roles: "Member, then Chair" },
+  { org: "Physics and Astronomy Student Board", dates: "Sep 2022 – May 2024", roles: "Member" },
   { org: "Career Connection, Ohio Wesleyan", dates: "Aug 2024 – May 2025", roles: "Career Ambassador: reviewed students' resumes and cover letters and helped run career events" },
   { org: "OWU Cricket Club", dates: "Jan 2022 – Sep 2022", roles: "Captain and President" },
   { org: "Horizons International", dates: "Oct 2021 – Feb 2022", roles: "Media and Logistics Chair" },
-  { org: "Wesleyan Council on Student Affairs", dates: "Nov 2021 – May 2022", roles: "Senator, Academic Affairs" }
+  { org: "Wesleyan Council on Student Affairs", dates: "Nov 2021 – May 2022", roles: "Senator, Academic Affairs" },
+  { org: "Camp Oh-Woo (first-year orientation)", dates: "Aug 2022 – Aug 2023", roles: "Service Camp Leader" }
 ];
 
 /* Newest first. `url` links the certificate name to its verification page. `courses` lists the courses inside a multi-course certificate. */
@@ -325,13 +327,18 @@ const projects = [
   },
   {
     title: "This site + MCP server",
-    status: "In progress",
+    status: "Live",
     size: "wide",
     description:
-      "Hand-built in HTML, CSS and JS from a single data file. Next: an MCP server so visitors can ask Claude about my background.",
-    tags: ["HTML", "CSS", "JavaScript", "MCP"],
-    live: "",
-    repo: "https://github.com/niladrideb/niladrideb.github.io"
+      "Hand-built in HTML, CSS and JS from a single data file. The \"Ask about Niladri\" box answers free-text questions with Gemini, grounded only in facts I've approved, with rate limits to stay on the free tier. The same Python service is an MCP server, so Claude and other assistants can look up my background with read-only tools.",
+    points: [
+      "MCP server (Streamable HTTP): add https://ask-niladri.onrender.com/mcp as a custom connector in Claude.",
+      "FastAPI + FastMCP on Render's free plan; tests check that private details never reach the model."
+    ],
+    tags: ["Python", "FastAPI", "MCP", "Gemini", "JavaScript"],
+    live: "https://ask-niladri.onrender.com",
+    liveNote: "Free hosting sleeps when idle, so the first answer can take up to a minute.",
+    repo: "https://github.com/Nilud7/ask-niladri"
   },
   {
     title: "DAVID",
@@ -388,6 +395,9 @@ const projects = [
   and script.js computes the answer from the objects above (the `answer` key
   picks which resolver runs), so the console can never drift from the resume.
 */
+/* The "Ask about Niladri" chat service (github.com/Nilud7/ask-niladri). Leave empty to hide the free-text box. */
+const chatApi = "https://ask-niladri.onrender.com";
+
 const consoleQueries = [
   {
     chip: "Arenaze impact?",

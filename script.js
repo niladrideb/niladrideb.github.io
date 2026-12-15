@@ -267,6 +267,7 @@
     chipsEl.querySelectorAll(".chip").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
     ["c-q", "c-sql", "c-result", "c-check"].forEach((k) => ($(k).textContent = ""));
     $("c-caret").hidden = false;
+    $("c-sql").hidden = false;
 
     if (!(await typeInto($("c-q"), q.question, 22, id))) return;
     $("c-caret").hidden = true;
@@ -288,10 +289,85 @@
     if (b) runQuery(Number(b.dataset.i));
   });
 
+  /* ---------- Free-text questions (ask-niladri service) ---------- */
+  const askForm = $("console-ask");
+  const askInput = $("ask-input");
+  const askSend = $("ask-send");
+  const api = typeof chatApi === "string" ? chatApi.replace(/\/+$/, "") : "";
+  let woke = false;
+
+  // Free hosting sleeps when idle; ping it once the console is on screen so it's awake by the first question.
+  function wakeChat() {
+    if (!api || woke) return;
+    woke = true;
+    fetch(api + "/health", { mode: "cors" }).catch(() => {});
+  }
+
+  async function askChat(question) {
+    const id = ++runId;
+    chipsEl.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    ["c-q", "c-sql", "c-check"].forEach((k) => ($(k).textContent = ""));
+    $("c-caret").hidden = true;
+    $("c-sql").hidden = true; // no SQL for free-text answers
+    $("c-q").textContent = question;
+    $("c-result").innerHTML = `<p class="c-wait" id="c-wait">Thinking…</p>`;
+    askSend.disabled = true;
+    // If the server was asleep, say so rather than leave people staring at "Thinking…".
+    const slow = setTimeout(() => {
+      const w = $("c-wait");
+      if (w && id === runId) w.textContent = "Waking up the chat server (free hosting sleeps when idle). This can take up to a minute…";
+    }, 4000);
+
+    let data, ok = false;
+    try {
+      const ctrl = new AbortController();
+      const kill = setTimeout(() => ctrl.abort(), 90000);
+      const res = await fetch(api + "/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+        signal: ctrl.signal
+      });
+      clearTimeout(kill);
+      data = await res.json().catch(() => ({}));
+      ok = res.ok && typeof data.answer === "string";
+    } catch (err) {
+      data = { message: "The chat couldn't be reached. Please try again in a moment, or email " + profile.email + "." };
+    }
+    clearTimeout(slow);
+    askSend.disabled = false;
+    if (id !== runId) return;
+
+    if (!ok) {
+      const msg = (data && data.message) || "Something went wrong. Please try again.";
+      $("c-result").innerHTML = `<p class="c-err">${esc(msg)}</p>`;
+      $("c-live").textContent = msg;
+      return;
+    }
+    const answer = data.answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").trim();
+    $("c-result").innerHTML = `<p class="c-answer" id="c-answer"></p>`;
+    $("c-live").textContent = answer;
+    if (!(await typeInto($("c-answer"), answer, 4, id))) return;
+    const left = Number.isFinite(data.remaining) ? ` · ${data.remaining} question${data.remaining === 1 ? "" : "s"} left this hour` : "";
+    $("c-check").textContent = `✓ Answered by Gemini from facts Niladri approved${left}`;
+  }
+
+  if (api && askForm) {
+    askForm.hidden = false;
+    askForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = askInput.value.trim();
+      if (!q || askSend.disabled) return;
+      askChat(q);
+    });
+    askInput.addEventListener("focus", wakeChat);
+  }
+
   // Play the first question once, the first time the console is on screen.
   const consoleObserver = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) {
       consoleObserver.disconnect();
+      wakeChat();
       setTimeout(() => runId === 0 && runQuery(0), reduceMotion ? 0 : 700);
     }
   }, { threshold: 0.4 });
